@@ -1,0 +1,146 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-[#0A0A0F] text-slate-100 font-sans antialiased;
+    background-image:
+      radial-gradient(ellipse at 10% 20%, rgba(245, 166, 35, 0.04) 0%, transparent 50%),
+      radial-gradient(ellipse at 90% 80%, rgba(245, 166, 35, 0.03) 0%, transparent 50%);
+    min-height: 100vh;
+  }
+
+  ::-webkit-scrollbar {
+    width: 4px;
+    height: 4px;
+  }
+
+  ::-webkit-scrollbar-track {
+    @apply bg-[#111118];
+  }
+
+  ::-webkit-scrollbar-thumb {
+    @apply bg-amber-600/50 rounded-full;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-amber-500;
+  }
+}
+
+@layer components {
+  /* Glass card */
+  .glass-card {
+    @apply bg-white/[0.04] backdrop-blur-sm border border-white/[0.06] rounded-xl;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255,255,255,0.05);
+  }
+
+  .glass-card:hover {
+    @apply border-amber-500/20;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4), 0 0 0 0.5px rgba(245, 166, 35, 0.2), inset 0 1px 0 rgba(255,255,255,0.05);
+    transition: box-shadow 0.2s ease, border-color 0.2s ease;
+  }
+
+  /* Amber accent card */
+  .amber-border-card {
+    @apply glass-card border-amber-500/30;
+    box-shadow: 0 0 20px rgba(245, 166, 35, 0.08), 0 8px 32px rgba(0, 0, 0, 0.4);
+  }
+
+  /* Active nav item */
+  .nav-active {
+    @apply bg-amber-500/10 text-amber-400 border-l-2 border-amber-500;
+  }
+
+  /* Status badge */
+  .badge-bullish {
+    @apply bg-emerald-500/15 text-emerald-400 border border-emerald-500/30 px-2.5 py-0.5 rounded-full text-xs font-medium;
+  }
+
+  .badge-bearish {
+    @apply bg-red-500/15 text-red-400 border border-red-500/30 px-2.5 py-0.5 rounded-full text-xs font-medium;
+  }
+
+  .badge-neutral {
+    @apply bg-slate-500/15 text-slate-400 border border-slate-500/30 px-2.5 py-0.5 rounded-full text-xs font-medium;
+  }
+
+  /* Data table */
+  .data-table th {
+    @apply text-xs text-slate-500 font-medium uppercase tracking-wider pb-2;
+  }
+
+  .data-table td {
+    @apply text-sm py-3 border-t border-white/[0.04];
+  }
+
+  .data-table tr:hover td {
+    @apply bg-white/[0.02];
+  }
+
+  /* Input fields */
+  .form-input {
+    @apply w-full bg-white/[0.04] border border-white/10 rounded-lg px-3 py-2 text-sm text-slate-100
+           placeholder-slate-600 focus:outline-none focus:border-amber-500/50 focus:bg-white/[0.06]
+           transition-colors duration-200;
+  }
+
+  /* Buttons */
+  .btn-primary {
+    @apply bg-amber-500 hover:bg-amber-400 text-black font-semibold px-4 py-2 rounded-lg
+           transition-all duration-200 text-sm active:scale-95;
+  }
+
+  .btn-ghost {
+    @apply border border-white/10 hover:border-amber-500/40 hover:bg-white/[0.04] text-slate-400
+           hover:text-slate-200 px-3 py-1.5 rounded-lg transition-all duration-200 text-sm;
+  }
+
+  /* Gradient text */
+  .text-gold {
+    background: linear-gradient(135deg, #F5A623, #FFD700);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  /* Skeleton loader */
+  .skeleton {
+    @apply animate-pulse bg-white/[0.06] rounded;
+  }
+
+  /* Sector heatmap tiles */
+  .heatmap-tile {
+    @apply glass-card p-3 cursor-default transition-transform duration-200 hover:scale-[1.02];
+  }
+
+  /* Live dot */
+  .live-dot {
+    @apply w-2 h-2 rounded-full bg-emerald-400;
+    box-shadow: 0 0 6px rgba(52, 211, 153, 0.6);
+    animation: livePulse 2s ease-in-out infinite;
+  }
+
+  @keyframes livePulse {
+    0%, 100% { opacity: 1; box-shadow: 0 0 6px rgba(52, 211, 153, 0.6); }
+    50% { opacity: 0.7; box-shadow: 0 0 12px rgba(52, 211, 153, 0.9); }
+  }
+}
+
+@layer utilities {
+  .text-positive { @apply text-emerald-400; }
+  .text-negative { @apply text-red-400; }
+  .text-muted { @apply text-slate-500; }
+  .text-label { @apply text-slate-400 text-xs; }
+}

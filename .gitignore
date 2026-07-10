@@ -1,0 +1,34 @@
+# Virtual Environment
+backend/venv/
+venv/
+.venv/
+ENV/
+env/
+
+# Node modules
+frontend/node_modules/
+node_modules/
+
+# Python Cache & Builds
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.pytest_cache/
+backend/app/services/__pycache__/
+backend/app/routers/__pycache__/
+backend/app/models/__pycache__/
+
+# Vite / React Builds
+frontend/dist/
+frontend/.vite/
+
+# Local database and Zip Archives
+*.zip
+backend/app/data/trades.json
+
+# System Files
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
